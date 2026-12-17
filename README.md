@@ -39,7 +39,7 @@ cuando están configuradas las variables `SN_*` (ver [ENTREGA3.md](ENTREGA3.md))
 docker compose up -d
 ```
 
-Levanta Postgres 16 en el puerto `5432` con usuario/password/db `rescuesync`, y crea también `rescuesync_test`.
+Levanta Postgres 16 en `127.0.0.1:5440` con usuario/password/db `rescuesync`, y crea también `rescuesync_test`.
 
 **Opción B — PostgreSQL local:**
 
@@ -59,8 +59,8 @@ cp frontend/.env.example frontend/.env
 Editá `backend/.env` (ver tablas más abajo). Con Docker, podés usar:
 
 ```dotenv
-DATABASE_URL="postgresql://rescuesync:rescuesync@localhost:5432/rescuesync"
-TEST_DATABASE_URL="postgresql://rescuesync:rescuesync@localhost:5432/rescuesync_test"
+DATABASE_URL="postgresql://rescuesync:rescuesync@127.0.0.1:5440/rescuesync"
+TEST_DATABASE_URL="postgresql://rescuesync:rescuesync@127.0.0.1:5440/rescuesync_test"
 ```
 
 Para recorrer el flujo web **sin** Sistema Nacional:
@@ -114,7 +114,7 @@ Abrí **http://localhost:5173**.
 |---|---|---|
 | `NODE_ENV` | Entorno | `development` |
 | `PORT` | Puerto HTTP | `3000` |
-| `DATABASE_URL` | Postgres de la app (**obligatoria**) | `postgresql://rescuesync:…@localhost:5432/rescuesync` |
+| `DATABASE_URL` | Postgres de la app (**obligatoria**) | `postgresql://rescuesync:…@127.0.0.1:5440/rescuesync` |
 | `TEST_DATABASE_URL` | Postgres solo para tests (nombre debe terminar en `_test`) | `…/rescuesync_test` |
 | `BONITA_ENABLED` | Integra con Bonita | `false` / `true` |
 | `BONITA_URL` | Base URL del motor | `http://localhost:8080/bonita` |
