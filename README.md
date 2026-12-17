@@ -12,7 +12,7 @@ Plataforma para coordinar respuesta ante desastres: municipios, centro coordinad
 |---|---|---|
 | Frontend (React + Vite) | `frontend/` | http://localhost:5173 |
 | Backend (Node + Express + Prisma) | `backend/` | http://localhost:3000 |
-| Sistema Nacional (API base: health/login) | `sistema_nacional/` | http://localhost:3002 (configurar `.env`) |
+| Sistema Nacional (API base: health/login) | `sistema_nacional/` | http://localhost:3001 |
 | Proceso Bonita | `app/` | Studio / http://localhost:8080/bonita |
 
 Documentación: [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md), [BONITA_WORKFLOW.md](BONITA_WORKFLOW.md), [BONITA_USUARIOS_LOCAL.md](BONITA_USUARIOS_LOCAL.md) (3 usuarios Bonita por actor), [IMPLEMENTACION.md](IMPLEMENTACION.md), [ENTREGA3.md](ENTREGA3.md) (Sistema Nacional, fuera de E2).
@@ -36,7 +36,7 @@ cuando están configuradas las variables `SN_*` (ver [ENTREGA3.md](ENTREGA3.md))
 **Opción A — Docker** (incluida en el repo):
 
 ```bash
-docker compose up -d
+docker compose up -d postgres
 ```
 
 Levanta Postgres 16 en `127.0.0.1:5440` con usuario/password/db `rescuesync`, y crea también `rescuesync_test`.
