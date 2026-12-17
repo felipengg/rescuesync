@@ -56,6 +56,10 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
+Generá una clave local nueva ejecutando `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` y guardá el resultado en `JWT_SECRET` dentro de `backend/.env`. No subas ese archivo a Git.
+
+Si también vas a arrancar Sistema Nacional, ejecutá el comando otra vez para generar una clave **distinta**. Antes de levantar ese servicio, definila como `SN_JWT_SECRET` en el entorno de Docker Compose o como `JWT_SECRET` en `sistema_nacional/.env` si lo ejecutás con Node. Para arrancar solo PostgreSQL no hace falta esa segunda clave.
+
 Editá `backend/.env` (ver tablas más abajo). Con Docker, podés usar:
 
 ```dotenv
@@ -68,7 +72,6 @@ Para recorrer el flujo web **sin** Sistema Nacional:
 ```dotenv
 OFERTAS_VALIDACION_MODE=DESARROLLO
 BONITA_ENABLED=false
-JWT_SECRET=change-me-rescuesync-jwt-secret-32c
 ```
 
 Abrí **http://localhost:5173/login**. Usuarios seed (password `demo1234`): `municipio@rescuesync.test`, `coordinador@rescuesync.test`, `ong.a@rescuesync.test`, `ong.b@rescuesync.test`, `auditor@rescuesync.test`. Onboarding ONG: `/register`.
@@ -126,7 +129,7 @@ Abrí **http://localhost:5173**.
 | `BONITA_WORKFLOW_PROCESS_IDS` | IDs de definiciones habilitadas para el workflow completo; vacío bloquea tramos nuevos | (vacío) |
 | `BONITA_CALLBACK_SECRET` | Secreto de conectores Studio (≥32 chars); nunca en `VITE_*` | (vacío) |
 | `OFERTAS_VALIDACION_MODE` | `PENDIENTE` (seguro) o `DESARROLLO` (permite adjudicar sin SN) | `PENDIENTE` |
-| `JWT_SECRET` | Secreto firma JWT (**≥32 caracteres**) | (obligatorio) |
+| `JWT_SECRET` | Clave de firma obligatoria (32 caracteres como mínimo) | Generar una clave aleatoria propia |
 | `JWT_EXPIRES_IN` | Expiración del token | `8h` |
 | `AUTH_ALLOW_DEV_HEADER` | Acepta `X-Dev-User-Id` (solo tests/dev) | `false` (en test, default true) |
 
@@ -159,6 +162,8 @@ Login JWT (password `demo1234`):
 4. Con `OFERTAS_VALIDACION_MODE=DESARROLLO`, municipio adjudica; ONG lee y finaliza; coordinador monitorea y cierra.
 
 ## Bonita (opcional)
+
+Si habilitás los callbacks, generá un secreto aleatorio independiente y configurá el mismo valor en `BONITA_CALLBACK_SECRET` y en los conectores HTTP de Bonita Studio. No uses los valores históricos de demo que aparecen en el proceso; si los reutilizaste fuera de una demo descartable, reemplazalos.
 
 1. Desplegar el proceso **RescueSync** desde Bonita Studio.  
 2. Completar `BONITA_*` en `backend/.env` y `BONITA_ENABLED=true`.  
