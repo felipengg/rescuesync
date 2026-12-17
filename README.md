@@ -1,5 +1,11 @@
 # RescueSync
 
+Proyecto académico grupal. Esta copia de portfolio conserva el historial del [repositorio original](https://github.com/ManuelTierno2/rescuesync).
+
+**Aporte de Felipe Niño Gómez:** ajustes al flujo de ofertas de ONG en Bonita BPM ([commit 00e77dc](https://github.com/ManuelTierno2/rescuesync/commit/00e77dc)).
+
+> **Solo para desarrollo local.** Los usuarios, contraseñas y secretos de ejemplo son para una demo descartable. No los reutilices ni expongas los servicios de la demo a Internet.
+
 Plataforma para coordinar respuesta ante desastres: municipios, centro coordinador, ONGs y (opcional) Bonita BPM.
 
 | Parte | Carpeta | Puerto |
